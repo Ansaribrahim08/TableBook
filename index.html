@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TableBook | Restaurant Reservation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">TABLE<span>BOOK.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#booking">Reservation</a></li>
+                <li><a href="#tables">Tables</a></li>
+                <li><a href="#my-reservations">My Bookings</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Home Hero Slideshow -->
+    <section class="hero" id="home">
+
+        <img src="images/restaurant1.jpg"
+             id="heroSlideImage"
+             class="hero-image"
+             alt="Restaurant Interior">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="hero-tagline">WELCOME TO TABLEBOOK</p>
+
+            <h1>Good Food.<br>Great Moments.</h1>
+
+            <p>
+                Experience delicious food, beautiful ambience
+                and unforgettable dining moments.
+            </p>
+
+            <a href="#booking">Reserve a Table</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <div class="section-heading scroll-animate fade-up">
+
+            <p>DISCOVER TABLEBOOK</p>
+
+            <h2>Dining Made Special</h2>
+
+        </div>
+
+
+        <div class="about-content">
+
+            <div class="about-image scroll-animate fade-left">
+
+                <img src="images/restaurant2.png"
+                     alt="Restaurant Dining Area">
+
+            </div>
+
+
+            <div class="about-text scroll-animate fade-right">
+
+                <h3>A Place for Beautiful Moments</h3>
+
+                <p>
+                    TableBook makes restaurant table reservations simple
+                    and convenient. Choose your preferred date, time and
+                    table without waiting in queues.
+                </p>
+
+                <p>
+                    Whether it is a family dinner, a special occasion
+                    or a casual meal, we help make your dining experience
+                    comfortable and memorable.
+                </p>
+
+                <a href="#booking" class="about-btn">
+                    Book Your Table
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Reservation Section -->
+    <section class="booking" id="booking">
+
+        <div class="section-heading scroll-animate fade-up">
+
+            <p>BOOK YOUR EXPERIENCE</p>
+
+            <h2>Reserve Your Table</h2>
+
+        </div>
+
+
+        <form id="bookingForm" class="scroll-animate fade-up">
+
+            <div class="form-group">
+
+                <label for="name">Full Name</label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Enter your name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="phone">Mobile Number</label>
+
+                <input type="tel"
+                       id="phone"
+                       placeholder="10-digit mobile number"
+                       maxlength="10"
+                       pattern="[6-9][0-9]{9}"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date">Reservation Date</label>
+
+                <input type="date"
+                       id="date"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="time">Reservation Time</label>
+
+                <select id="time" required>
+
+                    <option value="">Select Time</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="1:00 PM">1:00 PM</option>
+                    <option value="2:00 PM">2:00 PM</option>
+                    <option value="7:00 PM">7:00 PM</option>
+                    <option value="8:00 PM">8:00 PM</option>
+                    <option value="9:00 PM">9:00 PM</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="guests">Number of Guests</label>
+
+                <select id="guests" required>
+
+                    <option value="">Select Guests</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="8">8 Guests</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="table">Choose Table</label>
+
+                <select id="table" required>
+
+                    <option value="">Select Table</option>
+                    <option value="T1">Table T1 (2 Guests)</option>
+                    <option value="T2">Table T2 (2 Guests)</option>
+                    <option value="T3">Table T3 (4 Guests)</option>
+                    <option value="T4">Table T4 (4 Guests)</option>
+                    <option value="T5">Table T5 (6 Guests)</option>
+                    <option value="T6">Table T6 (6 Guests)</option>
+                    <option value="T7">Table T7 (8 Guests)</option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                Confirm Reservation
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+    </section>
+
+
+    <!-- Available Tables Section -->
+    <section class="tables" id="tables">
+
+        <div class="section-heading scroll-animate fade-up">
+
+            <p>FIND YOUR PERFECT SEAT</p>
+
+            <h2>Our Dining Tables</h2>
+
+        </div>
+
+
+        <p class="table-info scroll-animate fade-up">
+
+            Select a reservation date and time above to check table availability.
+
+        </p>
+
+
+        <div id="tableList"
+             class="table-list scroll-animate fade-up">
+
+        </div>
+
+    </section>
+
+
+    <!-- My Reservations Section -->
+    <section class="my-reservations" id="my-reservations">
+
+        <div class="section-heading scroll-animate fade-up">
+
+            <p>YOUR BOOKINGS</p>
+
+            <h2>My Reservations</h2>
+
+        </div>
+
+
+        <div id="reservationList"
+             class="reservation-list scroll-animate fade-up">
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">TABLE<span>BOOK.</span></div>
+
+        <p>Making every dining experience special.</p>
+
+        <p>© 2026 TableBook. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
